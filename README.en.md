@@ -22,9 +22,9 @@ Manage Mihomo Core, proxies, profiles, rules, connections, logs, TUN and system 
 
 ---
 
-![Clash for fnos example interface](docs/images/img.png)
+![Clash for fnos 1.7.2 dashboard showing the selected node, routing mode, subscription usage and live traffic](docs/images/dashboard.en.png)
 
-The screenshot is illustrative. Features and navigation depend on the current version.
+Version 1.7.2 with sample data. [View the screenshot index](docs/images/README.en.md)
 
 ## Overview
 

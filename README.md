@@ -22,9 +22,9 @@
 
 ---
 
-![Clash for fnos 界面示例](docs/images/img.png)
+![Clash for fnos 1.7.2 仪表盘，显示当前节点、运行模式、订阅用量和实时流量](docs/images/img.png)
 
-界面截图仅作示例，功能与入口以当前版本为准。
+v1.7.2 仪表盘，使用演示数据。[查看操作截图](docs/images/README.md)
 
 ## 项目简介
 

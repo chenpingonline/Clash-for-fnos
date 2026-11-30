@@ -2,23 +2,19 @@
 
 [简体中文](README.md) | English
 
-These images accompany the [Chinese user guide](../user-guide.md), captured on 2026-10-07.
+Captured on November 30, 2026 using the frontend bundled with the **Clash for fnos 1.7.2** FPK. A local demo service supplied the profiles, nodes, exit IP and traffic. The README dashboards use the light theme. The walkthrough screenshots show the Chinese interface in the dark theme. [fnOS user guide (Chinese)](../user-guide.md)
 
-- UI: actual Clash for fnos v1.3.0 frontend, operated and captured in a browser.
-- Data: fictional profiles, proxies, rules and status in a local demo environment; no real subscriptions or devices.
-- `example.com`, `example.org`, `demo-password`, `ui-fixture` and `198.51.100.20` are demonstration values, not usable proxy configurations.
-- Screenshots illustrate navigation and operations; they do not prove installation or traffic routing on real fnOS.
-- Theme: dark. The real application follows fnOS and can display a light theme.
-
-| File | Contents |
-| --- | --- |
-| dashboard.jpg | Dashboard overview |
-| add-subscription.jpg | Add remote profile |
-| proxies.jpg | Expanded manual selection group |
-| network-settings.jpg | Proxy ports and LAN settings |
-| subscription-menu.jpg | Profile editing menu |
-| rules.jpg | Active rules and toggles |
-| rule-editor.jpg | Rule additions, exclusion and restoration |
-| node-editor.jpg | Proxy enhancement editor |
-| group-editor.jpg | Proxy group enhancement editor |
-| config-editor.jpg | Startup YAML editor |
+- [Dashboard in Chinese · light theme](img.png)
+- [Dashboard in English · light theme](dashboard.en.png)
+- [Dashboard in Chinese · dark theme](dashboard.jpg)
+- [Add a remote profile and choose its User-Agent](add-subscription.jpg)
+- [Open the current profile’s More menu](subscription-menu.jpg)
+- [Expand a selector group to see its current node](proxies.jpg)
+- [Find proxy ports, LAN access and listen settings](network-settings.jpg)
+- [Choose the Controller listen address](controller-listen.jpg)
+- [Inspect active rules, their order and toggles](rules.jpg)
+- [Exclude a subscription rule in the editor draft](rule-editor.jpg)
+- [Review original proxies and the form for adding a proxy](node-editor.jpg)
+- [Review group members and the form for adding a group](group-editor.jpg)
+- [Edit the managed Core’s startup YAML](config-editor.jpg)
+- [Choose the fnOS desktop and window icon](app-icons.jpg)
