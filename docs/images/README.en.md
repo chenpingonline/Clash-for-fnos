@@ -18,3 +18,10 @@ Captured on November 30, 2026 using the frontend bundled with the **Clash for fn
 - [Review group members and the form for adding a group](group-editor.jpg)
 - [Edit the managed Core’s startup YAML](config-editor.jpg)
 - [Choose the fnOS desktop and window icon](app-icons.jpg)
+
+## English interface
+
+- [Subscription User-Agent](add-subscription.en.jpg)
+- [Controller listen address](controller-listen.en.jpg)
+- [Proxy selection](proxies.en.jpg)
+- [Routing rules](rules.en.jpg)

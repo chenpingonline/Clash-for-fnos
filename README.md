@@ -26,6 +26,14 @@
 
 v1.7.2 仪表盘，使用演示数据。[查看操作截图](docs/images/README.md)
 
+| 订阅 User-Agent | Controller 监听地址 |
+| --- | --- |
+| [![选择远程订阅请求使用的 User-Agent](docs/images/add-subscription.jpg)](docs/images/add-subscription.jpg) | [![Controller 监听设置中的三种地址选项](docs/images/controller-listen.jpg)](docs/images/controller-listen.jpg) |
+
+| 代理节点选择 | 分流规则 |
+| --- | --- |
+| [![展开的代理组及当前选中的节点](docs/images/proxies.jpg)](docs/images/proxies.jpg) | [![规则列表中的匹配条件、目标策略和开关](docs/images/rules.jpg)](docs/images/rules.jpg) |
+
 ## 项目简介
 
 Clash for fnos 是为 **飞牛 fnOS** 设计的 Mihomo 管理应用，目标是在 NAS 上提供一个无需频繁 SSH、无需手工修改 YAML 的图形化管理入口。

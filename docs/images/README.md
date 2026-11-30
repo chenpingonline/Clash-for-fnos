@@ -18,3 +18,10 @@
 - [查看代理组成员并添加代理组](group-editor.jpg)
 - [编辑托管内核的启动 YAML](config-editor.jpg)
 - [选择 fnOS 桌面与应用窗口图标](app-icons.jpg)
+
+## 英文界面
+
+- [订阅 User-Agent](add-subscription.en.jpg)
+- [Controller 监听地址](controller-listen.en.jpg)
+- [代理节点选择](proxies.en.jpg)
+- [分流规则](rules.en.jpg)

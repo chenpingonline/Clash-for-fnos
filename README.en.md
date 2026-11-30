@@ -26,6 +26,14 @@ Manage Mihomo Core, proxies, profiles, rules, connections, logs, TUN and system 
 
 Version 1.7.2 with sample data. [View the screenshot index](docs/images/README.en.md)
 
+| Subscription User-Agent | Controller listen address |
+| --- | --- |
+| [![User-Agent choices in the Add remote profile dialog](docs/images/add-subscription.en.jpg)](docs/images/add-subscription.en.jpg) | [![Controller listen settings with all three address options](docs/images/controller-listen.en.jpg)](docs/images/controller-listen.en.jpg) |
+
+| Proxy selection | Routing rules |
+| --- | --- |
+| [![Expanded proxy group with the current node selected](docs/images/proxies.en.jpg)](docs/images/proxies.en.jpg) | [![Rule list showing match criteria, target policies and enable switches](docs/images/rules.en.jpg)](docs/images/rules.en.jpg) |
+
 ## Overview
 
 Clash for fnos is a Mihomo manager designed for **fnOS NAS devices**, offering a graphical interface without frequent SSH sessions or manual YAML editing. The Docker edition is called **Clash Manager** and shares the application code.
