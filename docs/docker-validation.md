@@ -37,7 +37,7 @@
 - amd64 原生运行、多阶段源码构建和远端 CI。
 - 新镜像内置 Core 升级与回滚仍复用既有事务测试，本轮仅实测普通容器重建及数据恢复，没有做完整镜像升级矩阵。
 
-部署步骤见 [Docker 部署说明](../docker/README.md)。
+部署步骤见 [Docker 部署说明](https://github.com/chenpingonline/Clash-Manager/blob/master/docker/README.md)。
 
 - 新账号发布：`chenpingonline/clash-for-fnos:1.3.1` 是新仓库唯一标签，包含 `linux/amd64` 与 `linux/arm64`，不发布架构或修复后缀。多架构清单摘要为 `sha256:c85758baf9a7df13466b2f04e14dc9b074bab0330b67c4aae080f254fd33c50b`。当前源码交叉编译产物、前端实际文件、Core、GEO、启动器和健康检查与发布镜像逐项核对；Go 全量 race/vet、前端 134 项测试与构建通过。Docker Hub 公开 API 已确认标签、双架构和子清单摘要；两种架构分别拉取核对通过，默认拉取自动选择 ARM64，发布地址 ARM64 容器登录、代理、端口覆盖、持久化及正常停止通过，隔离 TUN 路由安装/恢复通过。三份 Compose 与示例、部署文档已同步新地址；版本通过 `CLASH_IMAGE` 选择。AMD64 原生运行和真实 fnOS Host TUN 仍待验收。
 

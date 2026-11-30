@@ -16,7 +16,7 @@
 [![Mihomo](https://img.shields.io/badge/Core-Mihomo-6f42c1)](https://github.com/MetaCubeX/mihomo)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
-[操作手册](docs/user-guide.md) · [下载 Releases](https://github.com/chenpingonline/Clash-for-fnos/releases) · [问题反馈](https://github.com/chenpingonline/Clash-for-fnos/issues) · [Mihomo](https://github.com/MetaCubeX/mihomo) · [Clash-Manager](https://github.com/chenpingonline/Clash-Manager)
+[操作手册](docs/user-guide.md) · [更新日志](CHANGELOG.md) · [下载 Releases](https://github.com/chenpingonline/Clash-for-fnos/releases) · [问题反馈](https://github.com/chenpingonline/Clash-for-fnos/issues) · [Mihomo](https://github.com/MetaCubeX/mihomo) · [Clash-Manager](https://github.com/chenpingonline/Clash-Manager)
 
 </div>
 
@@ -73,19 +73,24 @@ Clash for fnos 是为 **飞牛 fnOS** 设计的 Mihomo 管理应用，目标是�
 | --- | --- |
 | 仪表盘 | 查看 Mihomo 状态、出口位置、持久流量累计、10 分钟实时流量、内存、当前端口、LAN、IPv6 与 TUN 等运行信息 |
 | 代理节点 | 查看代理组与节点、切换节点、延迟测试、保存代理组选择 |
-| 订阅配置 | 添加远程订阅、导入本地 YAML、更新与应用配置、自动更新与自动应用；按订阅可视化编辑规则、节点、代理组，支持订阅与全局覆写配置、扩展脚本 |
+| 订阅配置 | 添加远程订阅、按订阅设置 User-Agent、导入本地 YAML、更新与应用配置、自动更新与自动应用；按订阅可视化编辑规则、节点、代理组，支持订阅与全局覆写配置、扩展脚本 |
 | 配置文件 | 查看当前配置、编辑托管 YAML、校验并保存到启动配置，应用失败自动恢复 |
 | 规则 | 查看规则、按订阅保存并恢复规则的启用／禁用状态、查看规则来源说明，支持单独或批量更新规则集 |
 | 连接 | 查看当前活动连接、上传/下载统计，支持关闭单个连接或全部连接 |
 | 日志 | 实时查看 Mihomo 日志、按行数和日志级别筛选、搜索高亮、切换自动换行、查看历史日志与清空日志 |
-| 网络设置 | 管理 Mixed / HTTP / SOCKS / Redir / TProxy 端口、Allow LAN、IPv6 等参数 |
+| 网络设置 | 管理代理端口、局域网访问、IPv6 和 Controller 监听地址；可按配置添加独立的 HTTP、SOCKS5 或 Mixed 代理入口 |
 | DNS 与解析 | 分类管理 Mihomo DNS、解析服务器、Fake IP、域名策略、回退过滤与 Hosts 映射；修改后自动备份、校验并应用，失败自动回滚 |
 | TUN | 管理 TUN 快速开关、Stack、MTU、自动路由、DNS 劫持、严格路由及排除网段，并提供校验、回滚与升级恢复 |
+| 旁路由 | 查看转发、DNS、防火墙状态和局域网设备的活动连接。从「设置 → 旁路由」打开「显示旁路由菜单」即可进入。[旁路由检查与监控](docs/bypass-router.md) |
 | 环境变量 | 管理 `/etc/environment`、`/etc/profile`、`/etc/bash.bashrc` 中的代理环境变量 |
 | Core 管理 | 自动检测本机 Mihomo、支持内置或按架构下载 Core、在线检查/更新、备份与失败回滚 |
 | GEO 数据 | 安装包内置基础数据，设置页可查看并通过 Mihomo 更新 GeoIP、GeoSite、Country MMDB、ASN MMDB |
-| 软件图标 | 支持多套 fnOS 桌面/窗口图标切换 |
+| 软件图标 | 默认使用「星环猫」。在「设置 → 其他设置 → 软件图标」选择图标后，刷新 fnOS 桌面并重新打开应用窗口即可看到变化 |
 | 应用更新 | 检测 GitHub Releases 新版本，应用内一键下载、校验并通过 fnOS 应用中心升级，显示进度与失败原因 |
+
+要从局域网设备连接托管内核的管理面板，在「设置 → 网络与端口 → Controller API → 监听设置」将默认的「仅本机」改为「指定地址」或「所有 IPv4 网卡」。其他设备使用 NAS 的局域网 IP、Controller 端口和现有 Secret 连接。保存会重启运行中的内核，连接验证失败时回滚；已停止的内核下次启动时使用新地址。
+
+订阅服务要求特定客户端时，可在「添加订阅」或「更多 → 订阅信息」中设置 User-Agent。默认值跟随 Clash Verge 稳定版，也可选择检测到的 Mihomo 版本、`clash.meta/alpha` 或自定义值。首次下载、手动更新和定时更新都使用该订阅的设置。
 
 ### 配置编辑与规则开关
 
@@ -148,9 +153,9 @@ External 模式下，用户原有的 Mihomo 配置仍由用户自行维护；涉
 
 | fnOS 设备架构 | Release 文件 | Core 获取方式 |
 | --- | --- | --- |
-| Intel / AMD x86_64 | `Clash for fnos_<version>_x86_64.fpk` | 内置 `linux/amd64` |
-| ARM64 / aarch64 | `Clash for fnos_<version>_arm64.fpk` | 内置 `linux/arm64` |
-| fnOS x86 / ARM 通用 | `Clash for fnos_<version>_all.fpk` | 不内置；运行时检测并下载 |
+| Intel / AMD x86_64 | `Clash.for.fnos_<version>_x86_64.fpk` | 内置 `linux/amd64` |
+| ARM64 / aarch64 | `Clash.for.fnos_<version>_arm64.fpk` | 内置 `linux/arm64` |
+| fnOS x86 / ARM 通用 | `Clash.for.fnos_<version>_all.fpk` | 不内置；运行时检测并下载 |
 
 运行依赖：
 
@@ -167,6 +172,10 @@ External 模式下，用户原有的 Mihomo 配置仍由用户自行维护；涉
 
 ## 安装
 
+### 从 FnDepot 安装
+
+在支持 V2 外部源的 FnDepot 客户端中添加 `https://github.com/chenpingonline/FnDepot`，打开 **Chenping** 应用源，选择 **Clash for fnos** 安装。该源收录 x86_64 和 ARM64 专用包。[应用源说明](https://github.com/chenpingonline/FnDepot)
+
 ### 从 GitHub Releases 安装
 
 1. 打开项目的 [Releases](https://github.com/chenpingonline/Clash-for-fnos/releases)。
@@ -179,7 +188,7 @@ External 模式下，用户原有的 Mihomo 配置仍由用户自行维护；涉
 
 从正式版 v1.4.0 起，可在「设置 → 更新设置」点击「立即更新」。NAS 从正式仓库自动下载对应架构的 FPK，校验后通过 fnOS 应用中心本机接口原位升级，沿用现有存储卷和应用数据；无需先下载到电脑再上传。已发现的新版会直接显示，更新完成后页面自动重新加载并收起完成提示。系统需提供应用中心本机升级接口、`appcenter-cli`、`systemd-run` 与 `systemctl`；不可用时保留手动下载入口。旧版首次升级到包含此功能的版本，仍需手动安装一次。
 
-更新使用独立系统任务，安装过程中的页面短暂断开不会取消更新。失败时显示原因，可重试或改用手动安装；升级结果尚未确认时，先到应用中心检查任务，避免重复提交。下载和验证失败不会提交升级；安装或启动失败需到飞牛应用中心检查状态。测试版用户可手动安装 v1.4.0 正式包恢复正式更新源，详见[更新源与独立测试](docs/update-testing.md)。
+更新使用独立系统任务，安装过程中的页面短暂断开不会取消更新。失败时显示原因，可重试或改用手动安装；升级结果尚未确认时，先到应用中心检查任务，避免重复提交。下载和验证失败不会提交升级；安装或启动失败需到飞牛应用中心检查状态。测试版用户可手动安装版本更高的正式 FPK 恢复正式更新源，详见[更新源与独立测试](docs/update-testing.md)。
 
 升级注意事项：
 
@@ -192,22 +201,14 @@ External 模式下，用户原有的 Mihomo 配置仍由用户自行维护；涉
 
 ### SHA-256 校验
 
-本地构建会为每个 FPK 同时生成 `.sha256` 文件：
-
-```text
-Clash for fnos_<version>_x86_64.fpk
-Clash for fnos_<version>_x86_64.fpk.sha256
-Clash for fnos_<version>_arm64.fpk
-Clash for fnos_<version>_arm64.fpk.sha256
-Clash for fnos_<version>_all.fpk
-Clash for fnos_<version>_all.fpk.sha256
-```
-
-Release 附件以实际发布内容为准。下载页同时提供对应 `.sha256` 时，可在同一目录下用以下命令校验：
+GitHub Releases 只发布三个架构对应的 FPK 文件。手动下载后，可计算文件的 SHA-256，与同一 Release 中该附件的摘要比对。例如，在 Linux 上校验 v1.7.2 的 x86_64 下载包可运行以下命令。
 
 ```bash
-sha256sum -c "Clash for fnos_<version>_x86_64.fpk.sha256"
+sha256sum Clash.for.fnos_1.7.2_x86_64.fpk
 ```
+
+本地构建会把 FPK 和对应的 `.fpk.sha256` 写入 `dist/`。进入该目录，将 `<version>` 换成构建版本后，可运行 `sha256sum -c "Clash for fnos_<version>_x86_64.fpk.sha256"`。包审计生成的 JSON 报告也保存在此目录。
+
 
 ---
 
@@ -475,6 +476,7 @@ fpk/app/geodata/geosite.dat
 
 应用遵循 fnOS 的应用目录约定，主要使用以下环境变量：
 
+| 旁路由 | 查看转发、DNS、防火墙状态和局域网设备的活动连接。从「设置 → 旁路由」打开「显示旁路由菜单」即可进入。[旁路由检查与监控](docs/bypass-router.md) |
 | 环境变量 | 用途 |
 | --- | --- |
 | `TRIM_APPDEST` | 已安装应用运行文件 |

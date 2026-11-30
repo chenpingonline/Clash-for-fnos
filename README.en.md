@@ -16,7 +16,7 @@ Manage Mihomo Core, proxies, profiles, rules, connections, logs, TUN and system 
 [![Mihomo](https://img.shields.io/badge/Core-Mihomo-6f42c1)](https://github.com/MetaCubeX/mihomo)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
-[User guide (Chinese)](docs/user-guide.md) · [Download](https://github.com/chenpingonline/Clash-for-fnos/releases) · [Issues](https://github.com/chenpingonline/Clash-for-fnos/issues) · [Docker deployment](https://github.com/chenpingonline/Clash-Manager/blob/master/docker/README.en.md) · [Mihomo](https://github.com/MetaCubeX/mihomo) · [Clash-Manager](https://github.com/chenpingonline/Clash-Manager)
+[User guide (Chinese)](docs/user-guide.md) · [Changelog (Chinese)](CHANGELOG.md) · [Download](https://github.com/chenpingonline/Clash-for-fnos/releases) · [Issues](https://github.com/chenpingonline/Clash-for-fnos/issues) · [Docker deployment](https://github.com/chenpingonline/Clash-Manager/blob/master/docker/README.en.md) · [Mihomo](https://github.com/MetaCubeX/mihomo) · [Clash-Manager](https://github.com/chenpingonline/Clash-Manager)
 
 </div>
 
@@ -73,20 +73,25 @@ Proxy names, profile names, YAML keys and content, addresses, paths and original
 | --- | --- |
 | Dashboard | Core status, exit location, persistent traffic totals, up to 10 minutes of live traffic, memory, ports, LAN, IPv6 and TUN status |
 | Proxies | Proxy groups, selection, latency tests and persistent group choices |
-| Profiles | Remote profiles, local YAML imports, updates, application, automatic updates/application; visual rules/proxies/groups editors and profile/global overrides and scripts |
+| Profiles | Remote profiles with a per-profile User-Agent, local YAML imports, updates, application, automatic updates/application; visual rules/proxies/groups editors and profile/global overrides and scripts |
 | Configuration | Preview and edit managed startup YAML; validate, save and apply with automatic recovery on failure |
 | Rules | View rules, persist enabled/disabled states per profile, explain sources, update individual or all rule providers |
 | Connections | Active connections, upload/download totals, close one or all connections |
 | Logs | Live and historical Mihomo logs, level/line-count filters, search highlighting, wrapping and clearing |
-| Network | Mixed / HTTP / SOCKS / Redir / TProxy ports, Allow LAN and IPv6 |
+| Network | Proxy ports, LAN access, IPv6, Controller listen address and per-profile HTTP, SOCKS5 or Mixed listeners |
 | DNS | Mihomo DNS, resolvers, Fake IP, domain policies, fallback filters and Hosts; backup, validation, application and rollback |
 | TUN | Toggle, stack, MTU, auto route, DNS hijacking, strict route and excluded networks, with validation and upgrade recovery |
+| Bypass router | Inspect forwarding, DNS, firewall status and active LAN connections. Enable **Settings → Bypass router → Show bypass router menu** to open the monitor. |
 | Environment | Proxy variables in `/etc/environment`, `/etc/profile` and `/etc/bash.bashrc` (native fnOS only) |
 | Core | Detect installed Mihomo; bundled/downloaded Core, online updates, backups and rollback |
 | GEO | Bundled initial data; GeoIP, GeoSite, Country MMDB and ASN MMDB updates |
-| Icons | fnOS desktop/window icon choices |
+| Icons | Orbit Cat is the default. Choose an icon under **Settings → Other settings → App icons**, refresh the fnOS desktop and reopen the app window. |
 | Application updates | GitHub Release checks, in-app download and verification, App Center installation, progress and failure reporting |
 | Languages | Chinese / English / Follow system, with a persistent browser preference |
+
+To connect a dashboard on another LAN device, open **Settings → Network and ports → Controller API → Listen settings** for the managed Core. The default is **Localhost only**. Select **Specific address** for one NAS interface or **All IPv4 interfaces**, then connect using the NAS IP, Controller port and existing Secret. Saving restarts a running Core and rolls back if verification fails. A stopped Core uses the setting on its next start.
+
+For a subscription that requires a particular client, set **User-Agent** under **Add profile** or **More → Profile information**. The default follows the stable Clash Verge release. You can select the detected Mihomo version, `clash.meta/alpha` or a custom value. The choice applies to the first download and to manual and scheduled updates.
 
 ### Configuration editing and rule toggles
 
@@ -148,9 +153,9 @@ Maintain the external configuration yourself. System configuration operations at
 
 | fnOS CPU architecture | Release file | Core delivery |
 | --- | --- | --- |
-| Intel / AMD x86_64 | `Clash for fnos_<version>_x86_64.fpk` | Bundled `linux/amd64` |
-| ARM64 / aarch64 | `Clash for fnos_<version>_arm64.fpk` | Bundled `linux/arm64` |
-| Universal fnOS x86 / ARM | `Clash for fnos_<version>_all.fpk` | Detected and downloaded at runtime |
+| Intel / AMD x86_64 | `Clash.for.fnos_<version>_x86_64.fpk` | Bundled `linux/amd64` |
+| ARM64 / aarch64 | `Clash.for.fnos_<version>_arm64.fpk` | Bundled `linux/arm64` |
+| Universal fnOS x86 / ARM | `Clash.for.fnos_<version>_all.fpk` | Detected and downloaded at runtime |
 
 Requirements: **fnOS 1.1.3100 or later**, with unified application gateway; administrator access to install. Go binaries are statically compiled into the FPK; no Node.js or other runtime is required.
 
@@ -160,6 +165,12 @@ Starting with v1.3.0, `os_min_version=1.1.3100` declares the minimum OS version.
 > Choose `all` if unsure of your architecture. Choose the architecture package for known `x86_64` or `aarch64` / `arm64` devices when you want first startup without a GitHub download.
 
 ## Installation
+
+### Install from FnDepot
+
+In a FnDepot client that supports V2 external sources, add `https://github.com/chenpingonline/FnDepot`. Open the **Chenping** source and select **Clash for fnos**. The source lists x86_64 and ARM64 packages. [FnDepot source](https://github.com/chenpingonline/FnDepot)
+
+### Install from GitHub Releases
 
 1. Open [Releases](https://github.com/chenpingonline/Clash-for-fnos/releases).
 2. Download your architecture's `.fpk` or the universal `all` package without Core.
@@ -171,7 +182,7 @@ Existing installations can be upgraded using manual installation.
 
 Starting with the official v1.4.0 release, choose **Settings → Update settings → Update now**. The NAS downloads the matching FPK from the official repository, verifies it, and submits an in-place upgrade through the local fnOS App Center API, retaining the existing volume and application data. Detected release details appear immediately. The page reloads when the new version is running and hides the completed progress panel. This requires the local App Center upgrade API, `appcenter-cli`, `systemd-run` and `systemctl`; manual download remains available when unavailable. Older versions need one manual upgrade to a version containing this feature.
 
-An independent system task continues during the app's temporary disconnection. Failures show a reason and offer retry or manual installation. If an upgrade result is still unknown, check the task in App Center before submitting again. Download or verification failures never submit an upgrade. If installation or startup fails, check the application in fnOS App Center. Test-build users can manually install the official v1.4.0 FPK to restore the official update source; see [update sources and isolated testing](docs/update-testing.md).
+An independent system task continues during the app's temporary disconnection. Failures show a reason and offer retry or manual installation. If an upgrade result is still unknown, check the task in App Center before submitting again. Download or verification failures never submit an upgrade. If installation or startup fails, check the application in fnOS App Center. Test-build users can manually install a newer official FPK to restore the official update source; see [update sources and isolated testing](docs/update-testing.md).
 
 ### Upgrade notes
 
@@ -183,11 +194,13 @@ An independent system task continues during the app's temporary disconnection. F
 
 ### SHA-256 verification
 
-Local builds generate an `.fpk.sha256` alongside each x86_64, arm64 and all package. Release attachments depend on what was actually published. If the download includes a checksum file, verify in the same directory:
+GitHub Releases publish three FPK assets, one per target. Compare the SHA-256 of a downloaded file with the digest on the same release asset. For example, on Linux, run the following for the v1.7.2 x86_64 download.
 
 ```bash
-sha256sum -c "Clash for fnos_<version>_x86_64.fpk.sha256"
+sha256sum Clash.for.fnos_1.7.2_x86_64.fpk
 ```
+
+Local builds write each FPK and its `.fpk.sha256` to `dist/`. From that directory, use `sha256sum -c "Clash for fnos_<version>_x86_64.fpk.sha256"` with your build version. The package audit also writes its JSON report there.
 
 ## Repository layout
 
@@ -223,7 +236,7 @@ See [Backend architecture](https://github.com/chenpingonline/Clash-Manager/blob/
 
 Bash scripts support Linux, WSL2, GitHub Actions Linux runners and macOS. macOS needs GNU-compatible utilities, particularly `md5sum` and `sha256sum`, which are not installed by default.
 
-Required commands: `bash`, `git`, `python3`, `cp`, `tar`, `gzip`, `sed`, `awk`, `mktemp`, `md5sum`, `sha256sum`. The first build needs access to GitHub and npm. The build machine needs **Python 3.12+**, **Node.js 22.12+**, npm and **Go 1.22+**. Node.js is only a frontend build dependency; it is not needed by the FPK.
+Required commands: `bash`, `git`, `python3`, `cp`, `tar`, `gzip`, `sed`, `awk`, `mktemp`, `md5sum`, `sha256sum`. The first build needs access to GitHub and npm. The build machine needs **Python 3.12+**, **Node.js 24.22.1+** on the 24.x line (22.23.4+ on 22.x or 26.12.1+ on 26.x also work), npm and **Go 1.26.10+** (at least 1.27.3 on the 1.27 line). Node.js is only a frontend build dependency; it is not needed by the FPK.
 
 ### Single application version
 
