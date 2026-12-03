@@ -4,6 +4,13 @@
 
 # Clash for fnos
 
+</div>
+
+> [!WARNING]
+> **升级失败的请手动升级一次1.8.0，这个版本已经修复签名导致内置安装失败问题**
+
+<div align="center">
+
 简体中文 | [English](README.en.md)
 
 **运行在 fnOS 上的原生 Mihomo / Clash 管理器**

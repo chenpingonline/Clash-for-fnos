@@ -1,0 +1,7 @@
+# 星环猫图标
+
+`cat-orbit-master.png` 为内置 image_gen 编辑工具生成的透明 PNG 原图。参考图为原有 `fpk/app/ui/images/icons/cat-orbit_256.png`。分发图使用 macOS `sips` 缩放为 256 和 64 像素，同步至现有默认图标路径，未改变图标 ID 或配置。
+
+## Generation prompt
+
+Use case: style-transfer. Asset type: production desktop application icon for Clash for fnOS, square 1024x1024. Edit the provided neon blue cat-and-orbit icon into a refined premium version. Preserve its recognizable centered front-facing cat head with two pointed ears, small eyes and nose, and the single diagonal orbital ring wrapping around the cat, with a small round satellite on the lower-left front section. Preserve the deep blue and cyan identity and rounded-square app tile silhouette. Improve material quality: midnight navy softly rounded tile, fine satin ceramic cat surface with subtle blue depth and soft sculpted bevels, controlled cyan metallic/glass orbital ring with crisp boundaries, delicate upper-left studio highlight and restrained ambient shadow. The cat and orbit must read immediately at 64 pixels. Simplify clutter: remove star sparkles, hairline whisker clutter and noisy lens flares; dramatically reduce neon bloom; keep strong silhouette and clear separation. Premium restrained polished 3D app icon, direct front view, no tilted tile, no text, no letters, no watermark, no additional objects. The rounded square tile should nearly fill the square with consistent slim outer margin. Transparent pixels only outside the rounded tile, no white background, no checkerboard.
