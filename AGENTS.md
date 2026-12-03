@@ -6,6 +6,7 @@
 - fpk/manifest is the FPK version source. Compile it into the isolated shared build and package its matching CHANGELOG.
 - For a new user-requested FPK build, increment the manifest patch version automatically unless the user specifies a version; do not ask for a separate reminder or confirmation.
 - Run ./scripts/check.sh; build x86 / arm / all serially and run scripts/audit-fpk.py for packaging changes.
+- Sign release FPKs with the imported fnOS developer certificate via fnpack. Verify the RSA signature, certificate fingerprint and signed file inventory before placing an FPK in dist/. Unsigned CI fixtures use a temporary output directory.
 - Keep final artifacts in dist/. Archive proof does not prove real-device installation or TUN behavior.
 - GitHub Releases must upload only the three FPKs (x86_64, arm64, all). Keep SHA-256 files and build audit reports locally in dist/; do not upload them as release assets or describe them as downloadable attachments.
 - A user request to package authorizes the necessary local commits of task changes in either repository, updating upstream.lock, and building the FPKs; do not request separate authorization for these steps. Preserve unrelated changes.

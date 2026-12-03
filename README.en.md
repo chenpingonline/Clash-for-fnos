@@ -242,9 +242,9 @@ See [Backend architecture](https://github.com/chenpingonline/Clash-Manager/blob/
 
 ### Build environment
 
-Bash scripts support Linux, WSL2, GitHub Actions Linux runners and macOS. macOS needs GNU-compatible utilities, particularly `md5sum` and `sha256sum`, which are not installed by default.
+Bash scripts support Linux, WSL2, GitHub Actions Linux runners and macOS. macOS needs GNU-compatible utilities, including `sha256sum`, which is not installed by default.
 
-Required commands: `bash`, `git`, `python3`, `cp`, `tar`, `gzip`, `sed`, `awk`, `mktemp`, `md5sum`, `sha256sum`. The first build needs access to GitHub and npm. The build machine needs **Python 3.12+**, **Node.js 24.22.1+** on the 24.x line (22.23.4+ on 22.x or 26.12.1+ on 26.x also work), npm and **Go 1.26.10+** (at least 1.27.3 on the 1.27 line). Node.js is only a frontend build dependency; it is not needed by the FPK.
+Required commands: `bash`, `git`, `python3`, `cp`, `tar`, `gzip`, `sed`, `awk`, `mktemp`, `fnpack`, `openssl`, `sha256sum`. The first build needs access to GitHub and npm. The build machine needs **Python 3.12+**, **Node.js 24.22.1+** on the 24.x line (22.23.4+ on 22.x or 26.12.1+ on 26.x also work), npm and **Go 1.26.10+** (at least 1.27.3 on the 1.27 line). Node.js is only a frontend build dependency; it is not needed by the FPK.
 
 ### Single application version
 
@@ -277,6 +277,8 @@ cd Clash-for-fnos
 chmod +x scripts/*.sh
 ```
 
+Release builds use fnpack 1.3.3 or a compatible version. Run `fnpack cert status` to check the imported developer certificate. Each build verifies the signature and the signed file inventory before writing the FPK to `dist/`. GitHub Actions builds unsigned test packages in a temporary directory without a developer key.
+
 ### Architecture builds
 
 | Package | Build command | Equivalent shortcut | Output in `dist/` |
@@ -299,8 +301,8 @@ upstream.lock SHA + shared VERSION → retrieve / validate / export source
 → x86/arm: select shared resources/core/<arch> assets
   all: include an online-delivery marker without Core binaries
 → set staged platform → cross-compile Go Web and Helper
-→ archive app/ as app.tgz → write MD5 to manifest checksum
-→ generate FPK and SHA-256 files in dist/
+→ use fnpack to create app.tgz, write the manifest checksum and sign the FPK
+→ verify the developer signature and write the FPK and SHA-256 files to dist/
 ```
 
 All architectures share the same application source. Build and audit serially:

@@ -2,6 +2,7 @@
 """Audit all three FPKs against the locked shared source and fnOS manifest."""
 import gzip, hashlib, json, os, re, struct, subprocess, tarfile, tempfile
 from pathlib import Path
+from fpk_signature import verify_signature
 import importlib.util
 spec=importlib.util.spec_from_file_location("security_toolchains",Path(__file__).with_name("security-toolchains.py"))
 security=importlib.util.module_from_spec(spec);spec.loader.exec_module(security)
@@ -38,10 +39,15 @@ def probe_binary(binary,arm):
 cache=subprocess.check_output([str(ROOT/'scripts/fetch-upstream.sh')],text=True).strip()
 def source(path):return subprocess.check_output(['git','--git-dir='+cache,'show',lock['commit']+':'+path])
 assert source('VERSION').decode().strip()==lock['version']
+ci_output=os.environ.get("CLASH_CI_UNSIGNED_DIR")
+output=Path(ci_output).resolve() if ci_output else ROOT/"dist"
+if ci_output and output==(ROOT/"dist").resolve():
+    raise ValueError("CI packages require a separate output directory")
 records=[]
 for architecture,platform,arches in [('x86_64','x86',['x86_64']),('arm64','arm',['arm64']),('all','all',['x86_64','arm64'])]:
-    package=ROOT/'dist'/f'Clash for fnos_{version}_{architecture}.fpk'
+    package=output/f'Clash for fnos_{version}_{architecture}.fpk'
     assert package.with_suffix('.fpk.sha256').read_text().split()[0]==sha(package)
+    signer=None if ci_output else verify_signature(package)
     with tempfile.TemporaryDirectory(prefix='clash-package-audit-') as temporary:
         outer=Path(temporary)/'outer';outer.mkdir();extract(package,outer)
         manifest=meta(outer/'manifest')
@@ -98,7 +104,7 @@ for architecture,platform,arches in [('x86_64','x86',['x86_64']),('arm64','arm',
             header=core_data[:64]
             assert header[:4]==b'\x7fELF' and struct.unpack_from('<H',header,18)[0]==(183 if platform=='arm' else 62)
         execution='native-container+qemu-user' if architecture=='all' and qemu_x86 else 'qemu-user' if architecture=='x86_64' and qemu_x86 else 'native-container'
-        records.append(dict(package=package.name,version=version,platform=platform,sharedVersion=lock['version'],sharedCommit=lock['commit'],updateRepository=update_repository,goToolchains=go_versions,binarySourceCheck='executed' if execute_binaries else 'embedded',binaryExecution=execution if execute_binaries else None,sha256=sha(package),result='passed'))
-report=ROOT/'dist'/f'Clash for fnos_{version}_build-audit.json'
+        records.append(dict(package=package.name,signerSHA256=signer,version=version,platform=platform,sharedVersion=lock['version'],sharedCommit=lock['commit'],updateRepository=update_repository,goToolchains=go_versions,binarySourceCheck='executed' if execute_binaries else 'embedded',binaryExecution=execution if execute_binaries else None,sha256=sha(package),result='passed'))
+report=output/f'Clash for fnos_{version}_build-audit.json'
 report.write_text(json.dumps(records,indent=2)+'\n')
 print(json.dumps(records,indent=2))

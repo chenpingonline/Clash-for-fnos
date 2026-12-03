@@ -4,6 +4,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/fpk"
 OUT="$ROOT/dist"
+if [ -n "${CLASH_CI_UNSIGNED_DIR:-}" ]; then
+  mkdir -p "$CLASH_CI_UNSIGNED_DIR"
+  OUT="$(cd "$CLASH_CI_UNSIGNED_DIR" && pwd -P)"
+  [ "$OUT" != "$ROOT/dist" ] || { echo "CI packages require a separate output directory" >&2; exit 1; }
+fi
 TARGET="${1:-}"
 UPDATE_REPO="$(python3 "$ROOT/scripts/read-update-source.py" "$ROOT/update-source.json")"
 
@@ -41,6 +46,7 @@ case "$TARGET" in
     ;;
 esac
 
+command -v fnpack >/dev/null || { echo "fnpack 1.3.3 or later is required" >&2; exit 1; }
 GO_BIN="$(command -v go || true)"
 [ -n "$GO_BIN" ] || { echo 'Missing Go compiler' >&2; exit 1; }
 python3 "$ROOT/scripts/security-toolchains.py"
@@ -67,8 +73,7 @@ if [ "$BUNDLE_CORE" = true ]; then
   python3 "$ROOT/scripts/security-toolchains.py" "$WORK/mihomo"
 fi
 STAGE="$WORK/stage"
-PKG="$WORK/pkg"
-mkdir -p "$OUT" "$STAGE" "$PKG"
+mkdir -p "$OUT" "$STAGE"
 VITE_APP_BASE=/app/clash-for-fnos/ npm --prefix "$WEB" run build
 
 # Stage common source. Only this staged copy is modified.
@@ -138,29 +143,19 @@ case "$PACKAGE_ARCH" in
     build_go_web arm64 arm64
     ;;
 esac
-chmod 755 "$STAGE/app/server/bin/"*
-
-# app.tgz is the contents of app/, not the app directory itself.
-# macOS tar otherwise emits AppleDouble metadata alongside Linux app files.
-COPYFILE_DISABLE=1 LC_ALL=C tar -C "$STAGE/app" -czf "$PKG/app.tgz" .
-CHECKSUM="$(md5sum "$PKG/app.tgz" | awk '{print $1}')"
-
-cp -a "$STAGE/cmd" "$STAGE/config" "$STAGE/wizard" "$PKG/"
-cp "$STAGE/manifest" "$PKG/manifest"
-cp "$STAGE/ICON.PNG" "$STAGE/ICON_256.PNG" "$PKG/"
-# Keep the license in app/licenses/; a top-level LICENSE adds an agreement
-# step to the fnOS installer.
-sed -E "s/^checksum.*/checksum        = ${CHECKSUM}/" "$PKG/manifest" > "$WORK/manifest"
-cp "$WORK/manifest" "$PKG/manifest"
-
-chmod 755 "$PKG/cmd" "$PKG/config" "$PKG/wizard"
-chmod 755 "$PKG/cmd/"*
+chmod 755 "$STAGE/app/server/bin/"* "$STAGE/cmd/"*
+pack_args=(--directory "$STAGE")
+if [ -n "${CLASH_CI_UNSIGNED_DIR:-}" ]; then
+  pack_args+=(--nosign)
+fi
+(cd "$WORK" && fnpack build "${pack_args[@]}")
+PACKAGE="$WORK/clash-for-fnos.fpk"
+test -s "$PACKAGE"
+if [ -z "${CLASH_CI_UNSIGNED_DIR:-}" ]; then
+  python3 "$ROOT/scripts/fpk_signature.py" "$PACKAGE"
+fi
 
 NAME="Clash for fnos_${VERSION}_${PACKAGE_ARCH}.fpk"
-COPYFILE_DISABLE=1 LC_ALL=C tar -C "$PKG" -czf "$OUT/$NAME" .
-(
-  cd "$OUT"
-  sha256sum "$NAME" > "$NAME.sha256"
-)
-
+mv "$PACKAGE" "$OUT/$NAME"
+(cd "$OUT" && sha256sum "$NAME" > "$NAME.sha256")
 echo "$OUT/$NAME"

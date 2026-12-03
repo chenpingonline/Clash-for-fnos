@@ -257,7 +257,7 @@ Clash-for-fnos/
 - Linux
 - WSL2
 - GitHub Actions Linux Runner
-- macOS（需提供下列 GNU 兼容命令，系统默认不包含 `md5sum` 和 `sha256sum`）
+- macOS（需提供 `sha256sum`）
 
 需要以下基础命令：
 
@@ -271,9 +271,12 @@ gzip
 sed
 awk
 mktemp
-md5sum
+fnpack
+openssl
 sha256sum
 ```
+
+正式构建使用 fnpack 1.3.3 或支持相同签名格式的新版。先运行 `fnpack cert status` 确认开发者证书就绪。三个构建入口都使用已导入的证书，并在输出前验证签名和文件校验清单。GitHub Actions 在临时目录构建未签名的测试包，无需开发者私钥。
 
 首次构建需要访问 GitHub 和 npm。构建机需要 Python **3.12 或更高版本**、Node.js **24.22.1 或更高补丁版本**（也支持 22.23.4+ / 26.12.1+ 对应发行线，仅用于 Vue 前端）、npm 和 Go **1.26.10 或更高版本**（1.27 系列至少 1.27.3）。构建出的 FPK 不依赖 Node.js。
 
@@ -387,8 +390,8 @@ fpk/ 宿主配置 + 公共构建产物
       ├── all：不包含 Core，只写入在线获取标记
       ├── 修改临时 manifest 的 platform
       ├── 交叉编译 Go Web 服务与 Root Helper
-      ├── 将 app/ 打包为 app.tgz，写入 manifest MD5 checksum
-      └── 生成 fnOS FPK 与 SHA-256 校验文件到 dist/
+      ├── 由 fnpack 封装 app.tgz、写入 manifest 校验值并签名
+      └── 验证开发者签名，将 FPK 与 SHA-256 校验文件写入 dist/
 ```
 
 x86、ARM 与 all 共用同一份公共源码；构建和审计按顺序执行：
