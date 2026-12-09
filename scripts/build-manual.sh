@@ -135,12 +135,40 @@ build_go_web() {
       ./cmd/clash-for-fnos-helper
   )
 }
+# Bundle the local subscription converter. It binds to loopback only and is
+# started on demand when an imported subscription is not already a Clash config.
+SUBCONVERTER_VERSION=0.9.0
+stage_subconverter() {
+  local goarch="$1" suffix="$2" asset extract
+  asset="subconverter_linux64.tar.gz"
+  if [ "$goarch" = arm64 ]; then asset="subconverter_linuxarm64.tar.gz"; fi
+  extract="$WORK/subconverter-$goarch"
+  mkdir -p "$extract" "$STAGE/app/subconverter"
+  curl -fsSL --retry 3 -m 300 \
+    "https://github.com/tindy2013/subconverter/releases/download/v${SUBCONVERTER_VERSION}/${asset}" \
+    -o "$WORK/$asset"
+  tar -xzf "$WORK/$asset" -C "$extract" --strip-components=1
+  # Rules are architecture independent, stage them once.
+  if [ ! -d "$STAGE/app/subconverter/rules" ]; then
+    cp -a "$extract/rules" "$STAGE/app/subconverter/rules"
+  fi
+  install -m 0755 "$extract/subconverter" "$STAGE/app/subconverter/subconverter-$suffix"
+}
+
 case "$PACKAGE_ARCH" in
-  x86_64) build_go_web amd64 x86_64 ;;
-  arm64) build_go_web arm64 arm64 ;;
+  x86_64)
+    build_go_web amd64 x86_64
+    stage_subconverter amd64 x86_64
+    ;;
+  arm64)
+    build_go_web arm64 arm64
+    stage_subconverter arm64 arm64
+    ;;
   all)
     build_go_web amd64 x86_64
     build_go_web arm64 arm64
+    stage_subconverter amd64 x86_64
+    stage_subconverter arm64 arm64
     ;;
 esac
 chmod 755 "$STAGE/app/server/bin/"* "$STAGE/cmd/"*
